@@ -3340,20 +3340,6 @@ paths:
                         type: any
                         value_type: boolean
                       type: rerank
-        '401':
-          description: 'Unauthorized. Possible causes: Invalid API key.'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-              examples:
-                unauthorized:
-                  summary: Unauthorized
-                  value:
-                    error:
-                      code: UNAUTHENTICATED
-                      message: Invalid API key.
-                    status: 401
         '404':
           description: Model not found.
           content:
@@ -3382,6 +3368,7 @@ paths:
                       code: UNKNOWN
                       message: Internal server error
                     status: 500
+      security: []
   /models/{model_name}:
     get:
       tags:
@@ -3474,20 +3461,6 @@ paths:
                       type: any
                       value_type: boolean
                     type: rerank
-        '401':
-          description: 'Unauthorized. Possible causes: Invalid API key.'
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-              examples:
-                unauthorized:
-                  summary: Unauthorized
-                  value:
-                    error:
-                      code: UNAUTHENTICATED
-                      message: Invalid API key.
-                    status: 401
         '404':
           description: Model not found.
           content:
@@ -3516,6 +3489,7 @@ paths:
                       code: UNKNOWN
                       message: Internal server error
                     status: 500
+      security: []
 components:
   schemas:
     BackupList:
